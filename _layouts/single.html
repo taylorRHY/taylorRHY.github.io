@@ -54,11 +54,7 @@ layout: default
       {% if page.share %}{% include social-share.html %}{% endif %}
 
       {% if page.collection == 'research' or page.collection == 'projects' %}
-          <nav class="pagination">
-                <a href="{{ '/' | relative_url }}" class="pagination--pager">
-                  ← Back to Home
-                </a>
-          </nav>
+           {% include collection-pagination.html %}
         {% else %}
           {% include post_pagination.html %}
         {% endif %}
