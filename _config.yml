@@ -96,7 +96,7 @@ collections:
     output: true
     permalink: /research/:path/
 
-  portfolio:
+  projects:
     output: true
     permalink: /projects/:path/
 
@@ -108,8 +108,10 @@ defaults:
     values:
       layout: single
       author_profile: true
+      share: false
+      comments: false
 
-  - scope:
+   - scope:
       path: ""
       type: research
     values:
@@ -118,9 +120,9 @@ defaults:
       share: false
       comments: false
 
-  - scope:
+   - scope:
       path: ""
-      type: portfolio
+      type: projects
     values:
       layout: single
       author_profile: true
