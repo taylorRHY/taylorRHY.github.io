@@ -2,7 +2,7 @@
 title: "Project Title"
 excerpt: "Short project description"
 collection: projects
-author_profile: true
+author_profile: false
 share: false
 comments: false
 ---
