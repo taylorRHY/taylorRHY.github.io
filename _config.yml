@@ -101,7 +101,9 @@ collections:
     permalink: /projects/:path/
 
 # These settings control how pages and collections are included in the site
+
 defaults:
+  # All regular pages
   - scope:
       path: ""
       type: pages
@@ -111,7 +113,8 @@ defaults:
       share: false
       comments: false
 
-   - scope:
+  # Research detail pages
+  - scope:
       path: ""
       type: research
     values:
@@ -120,7 +123,8 @@ defaults:
       share: false
       comments: false
 
-   - scope:
+  # Project detail pages
+  - scope:
       path: ""
       type: projects
     values:
@@ -128,6 +132,7 @@ defaults:
       author_profile: true
       share: false
       comments: false
+
 
 
 # Sass/SCSS
