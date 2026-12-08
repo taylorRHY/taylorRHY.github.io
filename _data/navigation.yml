@@ -9,11 +9,12 @@
     
 main:
   - title: "Research"
-    url: /research/
+    url: "/#research"
 
   - title: "Projects"
-    url: /projects/
+    url: "/#projects"
 
   - title: "About Me"
-    url: /about-me/
+    url: "/about-me/"
+
 
