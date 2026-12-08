@@ -9,17 +9,33 @@
 {% endfor %}
 
 {% if current_index != nil %}
+  {% assign total_items = collection_items.size %}
   {% assign previous_index = current_index | minus: 1 %}
   {% assign next_index = current_index | plus: 1 %}
-  {% assign previous_item = collection_items[previous_index] %}
-  {% assign next_item = collection_items[next_index] %}
+
+  {% assign previous_item = nil %}
+  {% assign next_item = nil %}
+
+  {% if current_index > 0 %}
+    {% assign previous_item = collection_items[previous_index] %}
+  {% endif %}
+
+  {% if next_index < total_items %}
+    {% assign next_item = collection_items[next_index] %}
+  {% endif %}
 
   <nav class="pagination">
+
     {% if previous_item %}
       <a href="{{ previous_item.url | relative_url }}"
          class="pagination--pager"
          title="{{ previous_item.title }}">
         ← Previous
+      </a>
+    {% else %}
+      <a href="{{ '/' | relative_url }}"
+         class="pagination--pager">
+        ← Back to Home
       </a>
     {% endif %}
 
@@ -29,11 +45,12 @@
          title="{{ next_item.title }}">
         Next →
       </a>
-    {% else %}
+    {% elsif total_items > 1 %}
       <a href="{{ '/' | relative_url }}"
          class="pagination--pager">
         Back to Home →
       </a>
     {% endif %}
+
   </nav>
 {% endif %}
