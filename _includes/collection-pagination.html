@@ -1,0 +1,39 @@
+
+{% assign collection_items = site[page.collection] | sort: "order" %}
+{% assign current_index = nil %}
+
+{% for item in collection_items %}
+  {% if item.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+
+{% if current_index != nil %}
+  {% assign previous_index = current_index | minus: 1 %}
+  {% assign next_index = current_index | plus: 1 %}
+  {% assign previous_item = collection_items[previous_index] %}
+  {% assign next_item = collection_items[next_index] %}
+
+  <nav class="pagination">
+    {% if previous_item %}
+      <a href="{{ previous_item.url | relative_url }}"
+         class="pagination--pager"
+         title="{{ previous_item.title }}">
+        ← Previous
+      </a>
+    {% endif %}
+
+    {% if next_item %}
+      <a href="{{ next_item.url | relative_url }}"
+         class="pagination--pager"
+         title="{{ next_item.title }}">
+        Next →
+      </a>
+    {% else %}
+      <a href="{{ '/' | relative_url }}"
+         class="pagination--pager">
+        Back to Home →
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}
