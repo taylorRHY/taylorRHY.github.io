@@ -1,6 +1,6 @@
 {% include base_path %}
 
-{% if page.author_profile or layout.author_profile or page.sidebar %}
+{% if page.author_profile or layout.author_profile or page.sidebar or page.collection == "research" or page.collection == "projects" %}
   <div class="sidebar sticky{% if page.collection == 'research' or page.collection == 'projects' %} sidebar--toc{% endif %}">
   {% if page.author_profile or layout.author_profile %}{% include author-profile.html %}{% endif %}
   {% if page.collection == "research" or page.collection == "projects" %}
