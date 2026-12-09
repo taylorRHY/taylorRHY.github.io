@@ -203,3 +203,116 @@ html {
 .page--collection .page__content :is(h1, h2, h3, h4, h5, h6)[id] > a[href^="#"]:empty {
   display: none !important;
 }
+
+
+/* Automatically generated collection-page table of contents. */
+.collection-toc {
+  margin-top: 1.25rem;
+  padding: 0;
+}
+
+.collection-toc__list,
+.collection-toc__list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-toc__list > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0.95rem 1rem;
+  border-left: 1px solid #c8c8c8;
+}
+
+.collection-toc__list > li:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+
+.collection-toc__list a {
+  display: inline-block;
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color 0.15s ease, font-weight 0.15s ease;
+}
+
+.collection-toc__list a:hover,
+.collection-toc__list a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.collection-toc__list li.is-active > a {
+  font-weight: 700;
+  color: #2563a6;
+}
+
+.collection-toc__list ul {
+  margin: 0.65rem 0 0 0.4rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid #dedede;
+}
+
+.collection-toc__list ul li {
+  margin: 0 0 0.55rem;
+}
+
+.collection-toc__list ul li:last-child {
+  margin-bottom: 0;
+}
+
+.collection-toc__list ul a {
+  font-size: 0.84rem;
+  color: #777;
+}
+
+.collection-toc__list ul li.is-active > a {
+  color: #2563a6;
+  font-weight: 700;
+}
+
+/* Hide the heading permalink icon while preserving heading IDs and direct links. */
+.page--collection .page__content .anchor,
+.page--collection .page__content a.header-link,
+.page--collection .page__content a[href^="#"].header-link {
+  display: none !important;
+}
+
+.page--collection .page__content h2,
+.page--collection .page__content h3 {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.page--collection) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 925px) {
+  .collection-toc {
+    margin: 0 0 1.5rem;
+  }
+
+  .collection-toc__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+  }
+
+  .collection-toc__list > li {
+    border-left: 0;
+    padding: 0;
+  }
+
+  .collection-toc__list > li:last-child {
+    padding: 0;
+  }
+
+  .collection-toc__list ul {
+    display: none;
+  }
+}

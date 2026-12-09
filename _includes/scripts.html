@@ -1,3 +1,90 @@
 <script type="module" src="{{ base_path }}/assets/js/main.min.js"></script>
 
 {% include analytics.html %}
+
+
+{% if page.collection == "research" or page.collection == "projects" %}
+<script>
+(function () {
+  function buildCollectionToc() {
+    var content = document.querySelector(".page--collection .page__content");
+    var list = document.getElementById("collection-toc-list");
+    if (!content || !list) return;
+
+    var headings = Array.prototype.slice.call(content.querySelectorAll("h2[id], h3[id]"));
+    if (!headings.length) return;
+
+    var currentSublist = null;
+    var lastMainItem = null;
+    var links = [];
+
+    headings.forEach(function (heading) {
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = "#" + heading.id;
+      link.textContent = heading.textContent.trim();
+      item.appendChild(link);
+
+      if (heading.tagName.toLowerCase() === "h2") {
+        list.appendChild(item);
+        lastMainItem = item;
+        currentSublist = null;
+      } else if (lastMainItem) {
+        if (!currentSublist) {
+          currentSublist = document.createElement("ul");
+          lastMainItem.appendChild(currentSublist);
+        }
+        currentSublist.appendChild(item);
+      } else {
+        list.appendChild(item);
+      }
+
+      links.push({ heading: heading, item: item, link: link });
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        heading.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (history.replaceState) history.replaceState(null, "", link.getAttribute("href"));
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      var visible = new Set();
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+
+        var active = links.find(function (entry) { return visible.has(entry.heading); });
+        if (!active) {
+          var passed = links.filter(function (entry) {
+            return entry.heading.getBoundingClientRect().top < 140;
+          });
+          active = passed.length ? passed[passed.length - 1] : links[0];
+        }
+
+        links.forEach(function (entry) {
+          entry.item.classList.toggle("is-active", entry === active);
+          if (entry.item.parentElement && entry.item.parentElement.tagName === "UL" &&
+              entry.item.parentElement.parentElement.tagName === "LI") {
+            entry.item.parentElement.parentElement.classList.toggle("is-active", entry === active);
+          }
+          if (entry === active) entry.link.setAttribute("aria-current", "location");
+          else entry.link.removeAttribute("aria-current");
+        });
+      }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+      headings.forEach(function (heading) { observer.observe(heading); });
+    } else {
+      links[0].item.classList.add("is-active");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", buildCollectionToc);
+  } else {
+    buildCollectionToc();
+  }
+})();
+</script>
+{% endif %}
