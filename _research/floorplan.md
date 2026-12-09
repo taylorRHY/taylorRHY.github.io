@@ -42,3 +42,6 @@ My work involved:
 **4. Research Collaboration & Literature Review**
 - Participated in regular individual and group meetings with the professor and research team to discuss research progress, address technical challenges, and evaluate potential solutions.
 - Reviewed relevant research papers to understand existing methods, identify limitations, and explore potential improvements.
+
+### Research Experience & Takeaways
+This research experience gave me practical experience translating algorithmic ideas into working implementations. It strengthened my implementation and debugging skills in Rust, while deepening my understanding of how algorithmic approaches apply to practical placement problems and how placement quality must be balanced with legalization constraints.
