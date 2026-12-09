@@ -2,11 +2,11 @@
 
 /*
  * Global typography scale
- * Reduce site content typography slightly and consistently.
- * The masthead is explicitly kept at its original 16px size.
+ * Restore the original 16px root size so page content is more comfortable to read.
+ * The masthead keeps its existing size.
  */
 html {
-  font-size: 95%;
+  font-size: 100%;
 }
 
 .masthead {
@@ -89,7 +89,7 @@ html {
   h3 {
     margin: 0 0 0.6rem;
     font-size: 1.2rem;
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
   p {
@@ -107,6 +107,14 @@ html {
   object-fit: cover;
   border-radius: 3px;
   margin: 0;
+}
+
+/* Keep long homepage card titles on one line on wide screens. */
+@media (min-width: 1200px) {
+  .portfolio-card__text h3 {
+    white-space: nowrap;
+    font-size: clamp(1rem, 1.35vw, 1.1rem);
+  }
 }
 
 @media (max-width: 600px) {
