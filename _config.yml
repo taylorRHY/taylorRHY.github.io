@@ -16,13 +16,11 @@ repository               : "taylorRHY/taylorRHY.github.io"
 author:
   # Biographic information
   avatar           : "profile.png"
-  name             : "Your Sidebar Name"
+  name             :
   pronouns         : # example: "she/her"  
-  bio              : "Short biography for the left-hand sidebar"
-  employer         : "Red Brick University"
-  email            : "none@example.org" 
-
-
+  bio              :
+  employer         :
+  email            :
 # Site Settings
 breadcrumbs              : false # true, false (default)
 future                   : true
