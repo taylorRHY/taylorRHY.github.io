@@ -44,24 +44,16 @@
         event.preventDefault();
         heading.scrollIntoView({ behavior: "smooth", block: "start" });
         if (history.replaceState) history.replaceState(null, "", link.getAttribute("href"));
+        setActiveItem(links.length - 1 >= links.indexOf(links.find(function (entry) {
+          return entry.heading === heading;
+        })) ? links.findIndex(function (entry) { return entry.heading === heading; }) : 0);
         link.blur();
       });
     });
 
-    function updateActiveItem() {
-      /* Pick the last heading that has crossed the reading line.
-         This avoids stale/multiple IntersectionObserver entries causing
-         the final section to remain unhighlighted. */
-      var readingLine = Math.min(180, Math.round(window.innerHeight * 0.28));
-      var activeIndex = -1;
-
-      links.forEach(function (entry, index) {
-        if (entry.heading.getBoundingClientRect().top <= readingLine) {
-          activeIndex = index;
-        }
-      });
-
+    function setActiveItem(activeIndex) {
       if (activeIndex < 0) activeIndex = 0;
+      if (activeIndex >= links.length) activeIndex = links.length - 1;
 
       links.forEach(function (entry, index) {
         var active = index === activeIndex;
@@ -74,6 +66,35 @@
         if (active) entry.link.setAttribute("aria-current", "location");
         else entry.link.removeAttribute("aria-current");
       });
+    }
+
+    function updateActiveItem() {
+      var scrollPosition = window.scrollY || window.pageYOffset;
+      var viewportBottom = scrollPosition + window.innerHeight;
+      var documentHeight = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight
+      );
+
+      /* At the end of the document, the final section is the active section,
+         even when it is too short to reach the normal reading line. */
+      if (viewportBottom >= documentHeight - 8) {
+        setActiveItem(links.length - 1);
+        return;
+      }
+
+      /* Otherwise use the last heading that has crossed the reading line.
+         This handles short sections and headings sharing the same viewport. */
+      var readingLine = Math.min(180, Math.round(window.innerHeight * 0.28));
+      var activeIndex = -1;
+
+      links.forEach(function (entry, index) {
+        if (entry.heading.getBoundingClientRect().top <= readingLine) {
+          activeIndex = index;
+        }
+      });
+
+      setActiveItem(activeIndex);
     }
 
     var ticking = false;
