@@ -1,5 +1,19 @@
-
 /* Portfolio sections */
+
+/*
+ * Collection detail page titles
+ * Keep long Research / Project titles readable without affecting regular pages.
+ */
+.page--collection {
+  .page__title {
+    max-width: 30ch;
+    margin-bottom: 1.1em;
+    font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+    line-height: 1.18;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+}
 
 .portfolio-list {
   display: flex;
@@ -73,5 +87,13 @@
 
   .portfolio-card__image {
     width: 100%;
+  }
+
+  .page--collection {
+    .page__title {
+      max-width: 100%;
+      font-size: clamp(1.55rem, 6vw, 1.9rem);
+      line-height: 1.22;
+    }
   }
 }
