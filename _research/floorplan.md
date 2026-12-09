@@ -3,6 +3,7 @@ title: "Optimal Placement for Modern Mixed Size Integrated Circuits"
 excerpt: "Undergraduate Research Assistant"
 collection: research
 order: 1
+preview_image: /images/researchpreview.png
 author_profile: false
 share: false
 comments: false
