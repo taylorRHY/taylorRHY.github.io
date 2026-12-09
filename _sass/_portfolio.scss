@@ -1,17 +1,44 @@
 /* Portfolio sections */
 
 /*
- * Collection detail page titles
- * Keep long Research / Project titles readable without affecting regular pages.
+ * Global typography scale
+ * Reduce site content typography slightly and consistently.
+ * The masthead is explicitly kept at its original 16px size.
+ */
+html {
+  font-size: 95%;
+}
+
+.masthead {
+  font-size: 16px;
+}
+
+/*
+ * Research / Project detail pages
+ * Use the full content column and adapt long titles to the viewport.
  */
 .page--collection {
+  @include breakpoint($large) {
+    @include suffix(0);
+  }
+
   .page__title {
-    max-width: 30ch;
+    max-width: none;
     margin-bottom: 1.1em;
-    font-size: clamp(1.65rem, 2.5vw, 2.2rem);
-    line-height: 1.18;
+    font-size: clamp(1.5rem, 2.1vw, 1.75rem);
+    line-height: 1.2;
     text-wrap: balance;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* On wide screens, the expanded content column can accommodate one line. */
+@media (min-width: 1200px) {
+  .page--collection .page__title {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    text-wrap: nowrap;
+    font-size: clamp(1.45rem, 1.9vw, 1.7rem);
   }
 }
 
@@ -89,11 +116,11 @@
     width: 100%;
   }
 
-  .page--collection {
-    .page__title {
-      max-width: 100%;
-      font-size: clamp(1.55rem, 6vw, 1.9rem);
-      line-height: 1.22;
-    }
+  .page--collection .page__title {
+    max-width: 100%;
+    font-size: clamp(1.4rem, 6vw, 1.65rem);
+    line-height: 1.22;
+    white-space: normal;
+    text-wrap: balance;
   }
 }
