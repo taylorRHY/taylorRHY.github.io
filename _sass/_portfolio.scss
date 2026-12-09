@@ -316,3 +316,20 @@ html {
     display: none;
   }
 }
+
+
+/* Pointer-clicked TOC links should not retain the theme's orange focus box.
+   Keep a visible focus indicator for keyboard navigation. */
+.page--collection .collection-toc a:focus:not(:focus-visible),
+.page--collection .collection-toc a:active {
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.page--collection .collection-toc a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  box-shadow: none;
+  background: transparent;
+}
