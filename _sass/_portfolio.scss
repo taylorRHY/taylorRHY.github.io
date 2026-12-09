@@ -18,10 +18,6 @@ html {
  * Use the full content column and adapt long titles to the viewport.
  */
 .page--collection {
-  @include breakpoint($large) {
-    @include suffix(0);
-  }
-
   .page__title {
     max-width: none;
     margin-bottom: 1.1em;
@@ -32,7 +28,15 @@ html {
   }
 }
 
-/* On wide screens, the expanded content column can accommodate one line. */
+/* Extend only the title into the page's reserved right-side whitespace.
+   Body content keeps the original Academic Pages column width. */
+@media (min-width: 925px) {
+  .page--collection .page__title {
+    width: calc(100% + 16.6667%);
+  }
+}
+
+/* On wide screens, the extended title area can accommodate one line. */
 @media (min-width: 1200px) {
   .page--collection .page__title {
     white-space: nowrap;
