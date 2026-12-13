@@ -34,9 +34,9 @@ layout: default
                   class="page__title-link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  title="Visit the project website"
+                  title="Visit the project website (opens in a new tab)"
                 >
-                  {{ page.title }}
+                  {{ page.title }} <span class="page__title-link-icon" aria-hidden="true">🔗</span>
                 </a>
               {% else %}
                 {{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}
