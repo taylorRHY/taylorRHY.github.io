@@ -17,6 +17,11 @@ comments: false
 </p>
 
 ## Project Highlights
+- Explored and refined a research topic based on personal interests, global experiences, academic and professional interests, and career goals, evaluating and considering its local and global implications from multiple perspectives. During that time, I visited the reopened ancient architectural complex and both traditional and non-traditional exhibitions. I saw the influence of technology and digitalization. I found these experiences very interesting. The digitization of cultural heritage allows visitors not only to "see" artifacts, but also to "touch" historical materials and listen to ancient soundscapes. Therefore, I decided to study how digitalization contributes to the preservation, interpretation, revitalization, and public engagement of world heritage and cultural relics, an interdisciplinary, cross-cultural research project.
+- Collaborated with peers to exchange perspectives, critically discuss research findings, and develop deeper insights into the selected research topic.
+- Conducted cross-cultural research using ethnography, discourse analysis, cultural criticism, secondary-source research, and digital humanities methods, including Python-based data visualization and image processing, to analyze multilingual multimedia materials.
+- Collected, critically analyzed, and synthesized research materials, including primary sources, empirical and factual evidence, quantitative data, and scholarly literature, to develop an informed interpretation of the research question.
+- Produced a capstone report, designed and published a multimedia website using Shorthand, and created a 3–4-minute video highlighting key research findings; presented the capstone to peers, faculty members, and administrators.
 
 
 
