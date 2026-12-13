@@ -11,7 +11,9 @@ comments: false
 ---
 
 ## Project Overview
+<p class="indent">
   This interdisciplinary and cross-cultural capstone explores how digital technologies can help address the challenges of preserving World Heritage sites and cultural relics while expanding public access and participation. It examines how approaches such as digital archiving, digital restoration and 3D reconstruction, immersive exhibitions, and virtual tours can bring cultural heritage to wider audiences and overcome barriers of time, distance, and physical access.
+</p>
 ## Project Highlights
 
 
