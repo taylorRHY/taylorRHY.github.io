@@ -342,6 +342,14 @@ html {
   transition: color 0.2s ease;
 }
 
+/* Slightly shift homepage preview images to the right. */
+@media (min-width: 925px) {
+  .portfolio-card__image {
+    width: calc(100% - 16px);
+    justify-self: end;
+  }
+}
+
 .page__title-link:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
