@@ -10,8 +10,8 @@ comments: false
 ---
 
 ## Selected Choreographic Works
-### - Solo
-### - Quartet
+- **Solo**
+- **Quartet**
 
 
 ## Choreographic Experience
