@@ -18,10 +18,12 @@ comments: false
 
 ## Project Highlights
 
-## Website Showcase
+
 
 The following image provides a preview of the Capstone website.
 
 ![Capstone website preview](images/capstone1.png)
+![Capstone website preview](images/capstone2.png)
+![Capstone website preview](images/capstone3.png)
 
 
