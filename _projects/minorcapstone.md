@@ -26,13 +26,15 @@ comments: false
 
 
 
-<p>The following images provide a preview of the Capstone website.</p>
-
 <div class="capstone-gallery">
   <img src="/images/capstone1.png" alt="Capstone website preview 1">
   <img src="/images/capstone2.png" alt="Capstone website preview 2">
   <img src="/images/capstone3.png" alt="Capstone website preview 3">
 </div>
+
+<p class="capstone-caption">
+  Preview of the Capstone website.
+</p>
 
 
 
