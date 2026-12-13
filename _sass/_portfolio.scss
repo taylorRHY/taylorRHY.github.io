@@ -370,3 +370,21 @@ html {
 .page--collection .page__content p.indent {
   text-indent: 2em;
 }
+
+/* Capstone image gallery */
+.capstone-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin: 1.5rem 0 2rem;
+  align-items: center;
+}
+
+.capstone-gallery img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  margin: 0;
+}
