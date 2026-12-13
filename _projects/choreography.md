@@ -1,8 +1,9 @@
 ---
-title: "Project Title"
-excerpt: "Short project description"
+title: "Choreography"
+excerpt: "Choreographer | Performer"
 collection: projects
-order: 1
+order: 2
+preview_image: /images/Choreo_preview.png
 author_profile: false
 share: false
 comments: false
