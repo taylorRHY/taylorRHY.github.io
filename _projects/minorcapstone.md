@@ -22,6 +22,6 @@ comments: false
 
 The following image provides a preview of the Capstone website.
 
-![Capstone website preview](/images/capstone_preview.png)
+![Capstone website preview](images/capstone1.png)
 
-*Figure 1. Preview of the Capstone multimedia website.*
+
