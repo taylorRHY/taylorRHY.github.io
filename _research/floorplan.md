@@ -48,3 +48,11 @@ My work involved:
 <p class="indent">
   This research experience gave me practical experience translating algorithmic ideas into working implementations. It strengthened my implementation and debugging skills in Rust, while deepening my understanding of how algorithmic approaches apply to practical placement problems and how placement quality must be balanced with legalization constraints.
 </p>
+
+<div class="research-figure">
+  <img src="/images/reasech1.png" alt="reasech">
+  <img src="/images/reasech2.png" alt="reasech">
+</div>
+<p class="research-caption">
+  The paper has been submitted and is not yet published. Images are included for illustrative purposes only.
+</p>
