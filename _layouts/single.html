@@ -43,6 +43,11 @@ layout: default
               {% endif %}
             </h1>
           {% endif %}
+          {% if page.excerpt and (page.collection == 'research' or page.collection == 'projects') %}
+            <p class="page__excerpt">
+                {{ page.excerpt | markdownify | remove: "<p>" | remove: "</p>" }}
+            </p>
+          {% endif %}
         </header>
       {% endunless %}
 
