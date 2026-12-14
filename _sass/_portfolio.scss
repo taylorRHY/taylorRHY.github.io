@@ -642,3 +642,35 @@ html {
   line-height: 1.4;
   margin-top: 5px;
 }
+
+/* Choreography detail gallery: smaller images, with the complete group centered. */
+.page--collection .page__content .project-figure {
+  width: 100%;
+  max-width: 680px;
+  margin: 1.5rem auto 2rem;
+  justify-content: center;
+}
+
+.page--collection .page__content .project-figure img {
+  width: 100%;
+  max-width: 280px;
+  height: 175px;
+  max-height: 175px;
+  justify-self: center;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .page--collection .page__content .project-figure {
+    max-width: 100%;
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .page--collection .page__content .project-figure img {
+    width: 100%;
+    max-width: 260px;
+    height: 165px;
+    max-height: 165px;
+  }
+}
