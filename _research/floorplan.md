@@ -50,8 +50,9 @@ My work involved:
 </p>
 
 <div class="research-gallery">
-  <img src="/images/research1.png" alt="Research paper figure 1">
-  <img src="/images/research2.png" alt="Research paper figure 2">
+  <img src="/images/research1.png" alt="Research figure ">
+  <img src="/images/research3.png" alt="Research figure">
+  <img src="/images/research2.png" alt="Research figure">
 </div>
 <p class="capstone-caption">
   The paper has been submitted and is not yet published. Images are included for illustrative purposes only.
