@@ -138,22 +138,10 @@ html {
   }
 }
 
-/* NotesChoreo homepage thumbnail: smaller, contained preview. */
+/* NotesChoreo homepage thumbnail: keep the standard card image size,
+   but show the complete original image without cropping. */
 .portfolio-card--notechero .portfolio-card__image {
-  width: 100%;
-  max-width: 170px;
-  height: 135px;
-  aspect-ratio: auto;
   object-fit: contain;
-  justify-self: end;
-}
-
-@media (max-width: 600px) {
-  .portfolio-card--notechero .portfolio-card__image {
-    max-width: 180px;
-    height: 135px;
-    justify-self: center;
-  }
 }
 
 /* Keep long homepage card titles on one line on wide screens. */
