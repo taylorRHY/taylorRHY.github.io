@@ -1,10 +1,10 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "Your Name / Site Title"
+title                    : "RONG LI | Portfolio"
 title_separator          : "-"
-name                     : &name "Your Name"
-description              : &description "Your Name's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
+name                     : &name "RONG LI"
+description              : &description "RONG LI's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : https://taylorRHY.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -18,9 +18,9 @@ author:
   avatar           : "profile.png"
   name             :
   pronouns         : # example: "she/her"  
-  bio              :
+  bio              : Hi, I’m RONG LI (Taylor). I am an undergraduate student majoring in Computer Science, Artificial Intelligence Track and minoring in Global Studies at Binghamton University.
   employer         :
-  email            : "your_email@example.com"     
+  email            : "rli115@binghamton.edu"     
 # Site Settings
 breadcrumbs              : false # true, false (default)
 future                   : true
