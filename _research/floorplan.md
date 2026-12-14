@@ -50,8 +50,8 @@ My work involved:
 </p>
 
 <div class="research-figure">
-  <img src="/images/reasech1.png" alt="reasech">
-  <img src="/images/reasech2.png" alt="reasech">
+  <img src="/images/research1.png" alt="reasech">
+  <img src="/images/research2.png" alt="reasech">
 </div>
 <p class="research-caption">
   The paper has been submitted and is not yet published. Images are included for illustrative purposes only.
