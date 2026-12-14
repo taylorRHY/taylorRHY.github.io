@@ -32,7 +32,7 @@ comments: false
   <img src="/images/capstone3.png" alt="Capstone website preview 3">
 </div>
 <p class="capstone-caption">
-  Project Preview & Key Features
+  Preview of the Capstone website
 </p>
 
 
