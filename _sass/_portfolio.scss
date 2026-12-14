@@ -117,6 +117,26 @@ html {
   margin: 0;
 }
 
+/* Choreography homepage thumbnail: compact landscape preview with a subtle
+   vertical crop to fit the same 16:9 preview frame as the other cards. */
+.portfolio-card--choreography .portfolio-card__image {
+  width: 100%;
+  max-width: 260px;
+  height: 146px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  justify-self: end;
+}
+
+@media (max-width: 600px) {
+  .portfolio-card--choreography .portfolio-card__image {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
 /* Keep long homepage card titles on one line on wide screens. */
 @media (min-width: 1200px) {
   .portfolio-card__text h3 {
@@ -524,15 +544,15 @@ html {
   text-align: center;
 }
 
-/* Smaller images throughout Research / Project detail pages. */
+/* Reduce images throughout Research / Project detail pages. */
 .page--collection .page__content img {
   display: block;
   width: auto;
-  max-width: 500px;
-  max-height: 320px;
+  max-width: 420px;
+  max-height: 280px;
   height: auto;
   object-fit: contain;
-  margin: 1.2rem auto;
+  margin: 1.1rem auto;
 }
 
 /* Keep the Capstone gallery at its own size, independent of the general rule. */
@@ -545,18 +565,18 @@ html {
   object-fit: contain;
 }
 
-/* Project figures are also smaller, but remain responsive. */
+/* Project figures are smaller, but remain responsive. */
 .page--collection .page__content .project-figure img {
   width: auto;
-  max-width: 500px;
-  max-height: 320px;
+  max-width: 420px;
+  max-height: 280px;
   height: auto;
 }
 
 @media (max-width: 600px) {
   .page--collection .page__content img {
     max-width: 100%;
-    max-height: 280px;
+    max-height: 240px;
   }
 
   .page--collection .page__content .capstone-gallery img {
