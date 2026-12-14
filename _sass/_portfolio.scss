@@ -490,3 +490,25 @@ html {
   margin-bottom: 1.8rem;
   max-width: 95%;
 }
+
+/* Images in individual project pages */
+.page--collection .project-figure {
+  margin: 1rem 0 2rem;
+  text-align: center;
+}
+
+.page--collection .project-figure img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.page--collection .project-figure p {
+  margin: 5px 0 0;
+  font-size: 0.8em;
+  line-height: 1.4;
+  color: #888;
+  text-align: center;
+}
