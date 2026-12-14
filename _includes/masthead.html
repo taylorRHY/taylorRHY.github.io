@@ -16,30 +16,26 @@
 
                 {% if link.title == "Research" %}
                   <li class="masthead__menu-item masthead__menu-item--dropdown">
-                    <details class="masthead__dropdown">
-                      <summary class="masthead__dropdown-trigger">Research</summary>
-                      <ul class="masthead__submenu">
-                        <li><a href="{{ domain }}/#research">All Research</a></li>
-                        {% assign items = site.research | sort: "order" %}
-                        {% for item in items %}
-                          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
-                        {% endfor %}
-                      </ul>
-                    </details>
+                    <button type="button" class="masthead__dropdown-trigger" aria-expanded="false" aria-controls="research-submenu">Research</button>
+                    <ul class="masthead__submenu" id="research-submenu" hidden>
+                      <li><a href="{{ domain }}/#research">All Research</a></li>
+                      {% assign items = site.research | sort: "order" %}
+                      {% for item in items %}
+                        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+                      {% endfor %}
+                    </ul>
                   </li>
 
                 {% elsif link.title == "Projects" %}
                   <li class="masthead__menu-item masthead__menu-item--dropdown">
-                    <details class="masthead__dropdown">
-                      <summary class="masthead__dropdown-trigger">Projects</summary>
-                      <ul class="masthead__submenu">
-                        <li><a href="{{ domain }}/#projects">All Projects</a></li>
-                        {% assign items = site.projects | sort: "order" %}
-                        {% for item in items %}
-                          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
-                        {% endfor %}
-                      </ul>
-                    </details>
+                    <button type="button" class="masthead__dropdown-trigger" aria-expanded="false" aria-controls="projects-submenu">Projects</button>
+                    <ul class="masthead__submenu" id="projects-submenu" hidden>
+                      <li><a href="{{ domain }}/#projects">All Projects</a></li>
+                      {% assign items = site.projects | sort: "order" %}
+                      {% for item in items %}
+                        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+                      {% endfor %}
+                    </ul>
                   </li>
 
                 {% else %}
