@@ -489,14 +489,16 @@ html {
 }
 
 .masthead__dropdown[open] > .masthead__submenu {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
-.masthead__menu-item--dropdown:hover .masthead__submenu
-.masthead__menu-item--dropdown:focus-within .masthead__submenu
-
+/* Keep every dropdown entry on its own line, vertically stacked. */
 .masthead__submenu li {
   display: block !important;
+  flex: 0 0 auto;
+  width: 100%;
   margin: 0;
 }
 
