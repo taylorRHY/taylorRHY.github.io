@@ -123,64 +123,42 @@
 
 <script>
 (function () {
-  var itemSelector = ".masthead__menu-item--dropdown";
-  var triggerSelector = ".masthead__dropdown-trigger";
-  var panelSelector = ".masthead__submenu";
-
-  function closeItem(item) {
-    if (!item) return;
-    var trigger = item.querySelector(triggerSelector);
-    var panel = item.querySelector(panelSelector);
-    if (trigger) trigger.setAttribute("aria-expanded", "false");
-    if (panel) panel.hidden = true;
+  function closeDropdown(details) {
+    if (details && details.open) details.removeAttribute("open");
   }
 
-  function closeAll(except) {
-    document.querySelectorAll(itemSelector).forEach(function (item) {
-      if (item !== except) closeItem(item);
+  function closeAllDropdowns(except) {
+    document.querySelectorAll(".masthead__dropdown[open]").forEach(function (details) {
+      if (details !== except) closeDropdown(details);
     });
   }
 
-  // Use delegated listeners so the behavior survives Greedy Navigation
-  // moving menu items between the visible and overflow navigation lists.
+  // Native <details>/<summary> handles opening and closing on click.
+  // Add only the behaviors that the native element does not provide.
+  document.querySelectorAll(".masthead__menu-item--dropdown").forEach(function (item) {
+    var details = item.querySelector(".masthead__dropdown");
+    if (!details) return;
+
+    item.addEventListener("mouseleave", function () {
+      closeDropdown(details);
+    });
+
+    details.addEventListener("toggle", function () {
+      if (details.open) closeAllDropdowns(details);
+    });
+  });
+
+  // Clicking elsewhere closes any open dropdown.
   document.addEventListener("click", function (event) {
     var target = event.target;
     if (target && target.nodeType !== 1) target = target.parentElement;
-
-    var trigger = target && target.closest ? target.closest(triggerSelector) : null;
-    if (trigger) {
-      var item = trigger.closest(itemSelector);
-      var panel = item && item.querySelector(panelSelector);
-      var shouldOpen = panel && panel.hidden;
-
-      closeAll(item);
-      if (panel) {
-        panel.hidden = !shouldOpen;
-        trigger.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
-      }
-      return;
+    if (!target || !target.closest || !target.closest(".masthead__menu-item--dropdown")) {
+      closeAllDropdowns();
     }
-
-    var clickedItem = target && target.closest ? target.closest(itemSelector) : null;
-    if (!clickedItem || (target.closest && target.closest(panelSelector + " a"))) {
-      closeAll();
-    }
-  }, true);
-
-  // Close only after the pointer exits the entire list item, including its panel.
-  document.addEventListener("pointerout", function (event) {
-    var target = event.target;
-    if (target && target.nodeType !== 1) target = target.parentElement;
-    var item = target && target.closest ? target.closest(itemSelector) : null;
-    if (!item) return;
-
-    var nextTarget = event.relatedTarget;
-    if (nextTarget && item.contains(nextTarget)) return;
-    closeItem(item);
-  }, true);
+  });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeAll();
+    if (event.key === "Escape") closeAllDropdowns();
   });
 })();
 </script>
