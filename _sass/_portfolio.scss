@@ -407,18 +407,17 @@ html {
 }
 
 .masthead__dropdown-trigger {
-  appearance: none;
   display: block;
   margin: 0 1rem;
   padding: 0.5rem 0;
-  border: 0;
-  background: transparent;
   color: var(--global-masthead-link-color);
   cursor: pointer;
-  font: inherit;
-  line-height: inherit;
-  text-align: left;
+  list-style: none;
   white-space: nowrap;
+}
+
+.masthead__dropdown-trigger::-webkit-details-marker {
+  display: none;
 }
 
 .masthead__dropdown-trigger::after {
@@ -450,12 +449,8 @@ html {
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.10);
 }
 
-.masthead__submenu:not([hidden]) {
+.masthead__dropdown[open] > .masthead__submenu {
   display: block;
-}
-
-.masthead__submenu[hidden] {
-  display: none !important;
 }
 
 .masthead__submenu li {
@@ -573,7 +568,7 @@ html {
 /* Research gallery mirrors the Capstone image-and-caption presentation. */
 .research-gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   width: 100%;
   margin: 1.5rem 0 0;
@@ -599,4 +594,12 @@ html {
     height: 180px;
     max-height: 180px;
   }
+}
+
+
+/* Smaller explanatory caption for the Research gallery. */
+.research-gallery + .capstone-caption {
+  font-size: 0.7em;
+  line-height: 1.4;
+  margin-top: 5px;
 }
