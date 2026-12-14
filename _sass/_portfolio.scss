@@ -117,13 +117,12 @@ html {
   margin: 0;
 }
 
-/* Choreography homepage thumbnail: compact landscape preview with a subtle
-   vertical crop to fit the same 16:9 preview frame as the other cards. */
+/* Choreography homepage thumbnail: compact portrait crop. */
 .portfolio-card--choreography .portfolio-card__image {
   width: 100%;
-  max-width: 260px;
-  height: 146px;
-  aspect-ratio: 16 / 9;
+  max-width: 220px;
+  height: 275px;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center;
   justify-self: end;
@@ -131,9 +130,11 @@ html {
 
 @media (max-width: 600px) {
   .portfolio-card--choreography .portfolio-card__image {
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
+    width: 100%;
+    max-width: 220px;
+    height: 275px;
+    aspect-ratio: 4 / 5;
+    justify-self: center;
   }
 }
 
@@ -530,9 +531,11 @@ html {
 
 .page--collection .project-figure img {
   display: block;
-  width: 100%;
-  max-width: 760px;
+  width: auto;
+  max-width: 420px;
+  max-height: 280px;
   height: auto;
+  object-fit: contain;
   margin: 0 auto;
 }
 
