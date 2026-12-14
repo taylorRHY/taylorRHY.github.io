@@ -12,5 +12,5 @@ comments: false
 
 
 <div class="project-figure">
-  <img src="/images/note2.png" alt="note">
+  <img src="/images/note 1.png" alt="note">
 </div>
