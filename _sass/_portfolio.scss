@@ -661,11 +661,16 @@ html {
   justify-content: center;
 }
 
+/* Center a single image inside project figures. */
+.page--collection .page__content .project-figure:has(> img:only-child) {
+  grid-template-columns: 1fr;
+}
+
 .page--collection .page__content .project-figure img {
   width: 100%;
   max-width: 100%;
-  height: 240px;
-  max-height: 240px;
+  height: 250px;
+  max-height: 250px;
   justify-self: center;
   object-fit: contain;
 }
