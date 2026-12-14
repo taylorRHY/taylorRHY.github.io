@@ -398,6 +398,7 @@ html {
   margin-bottom: 2rem;
 }
 
+
 /* Top navigation dropdown */
 
 .masthead__menu-item--dropdown {
@@ -432,21 +433,22 @@ html {
   color: var(--global-masthead-link-color-hover);
 }
 
+/* Bordered dropdown panel */
 .masthead__submenu {
   display: none;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 10px);
   left: 0;
   z-index: 200;
-  min-width: 260px;
-  max-width: 360px;
+  width: 340px;
+  max-width: 80vw;
   margin: 0;
-  padding: 6px 0;
+  padding: 8px 0;
   list-style: none;
   background: var(--global-bg-color);
   border: 1px solid var(--global-border-color);
-  border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border-radius: 2px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.10);
 }
 
 .masthead__dropdown[open] > .masthead__submenu {
@@ -455,17 +457,25 @@ html {
 
 .masthead__submenu li {
   display: block !important;
+  margin: 0;
 }
 
 .masthead__submenu a {
   display: block;
   margin: 0 !important;
-  padding: 9px 16px !important;
-  line-height: 1.4;
+  padding: 12px 18px !important;
+  line-height: 1.45;
   white-space: normal;
-  font-size: 0.85em;
+  font-size: 0.88em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.masthead__submenu li:last-child a {
+  border-bottom: none;
 }
 
 .masthead__submenu a:hover {
-  background: var(--global-border-color);
+  background: rgba(128, 128, 128, 0.08);
+  text-decoration: none;
 }
