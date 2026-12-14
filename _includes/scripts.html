@@ -120,3 +120,34 @@
 })();
 </script>
 {% endif %}
+
+<script>
+(function () {
+  var dropdowns = document.querySelectorAll(".masthead__dropdown");
+
+  // Close when the pointer leaves the entire dropdown area.
+  dropdowns.forEach(function (dropdown) {
+    dropdown.addEventListener("mouseleave", function () {
+      dropdown.removeAttribute("open");
+    });
+  });
+
+  // Close when clicking anywhere outside the dropdown.
+  document.addEventListener("click", function (event) {
+    dropdowns.forEach(function (dropdown) {
+      if (!dropdown.contains(event.target)) {
+        dropdown.removeAttribute("open");
+      }
+    });
+  });
+
+  // Close with Escape.
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      dropdowns.forEach(function (dropdown) {
+        dropdown.removeAttribute("open");
+      });
+    }
+  });
+})();
+</script>
