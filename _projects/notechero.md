@@ -1,5 +1,5 @@
 ---
-title: "Cheronote"
+title: "NotesChoreo"
 excerpt: "Independent Project"
 collection: projects
 order: 1
