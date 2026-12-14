@@ -123,52 +123,40 @@
 
 <script>
 (function () {
-  function initNavigationDropdowns() {
-    var dropdownItems = document.querySelectorAll(".masthead__menu-item--dropdown");
-    if (!dropdownItems.length) return;
+  function closeDropdowns(except) {
+    document.querySelectorAll(".masthead__dropdown[open]").forEach(function (dropdown) {
+      if (dropdown !== except) dropdown.removeAttribute("open");
+    });
+  }
 
-    function closeAllDropdowns(except) {
-      dropdownItems.forEach(function (item) {
-        var dropdown = item.querySelector(".masthead__dropdown");
-        if (dropdown && dropdown !== except) {
-          dropdown.removeAttribute("open");
-        }
-      });
+  // Delegate events from the document because the responsive greedy navigation
+  // can move menu items between the visible and hidden navigation lists.
+  document.addEventListener("pointerout", function (event) {
+    var item = event.target.closest && event.target.closest(".masthead__menu-item--dropdown");
+    if (!item || (event.relatedTarget && item.contains(event.relatedTarget))) return;
+    var dropdown = item.querySelector(".masthead__dropdown");
+    if (dropdown) dropdown.removeAttribute("open");
+  }, true);
+
+  document.addEventListener("pointerdown", function (event) {
+    var item = event.target.closest && event.target.closest(".masthead__menu-item--dropdown");
+    if (!item) closeDropdowns();
+  }, true);
+
+  document.addEventListener("click", function (event) {
+    var summary = event.target.closest && event.target.closest(".masthead__dropdown-trigger");
+    if (summary) {
+      var dropdown = summary.closest(".masthead__dropdown");
+      window.setTimeout(function () {
+        if (dropdown && dropdown.open) closeDropdowns(dropdown);
+      }, 0);
+    } else if (!(event.target.closest && event.target.closest(".masthead__menu-item--dropdown"))) {
+      closeDropdowns();
     }
+  }, true);
 
-    dropdownItems.forEach(function (item) {
-      var dropdown = item.querySelector(".masthead__dropdown");
-      if (!dropdown) return;
-
-      // The whole list item contains both the trigger and the positioned panel.
-      item.addEventListener("pointerleave", function (event) {
-        if (!item.contains(event.relatedTarget)) {
-          dropdown.removeAttribute("open");
-        }
-      });
-
-      dropdown.addEventListener("toggle", function () {
-        if (dropdown.open) closeAllDropdowns(dropdown);
-      });
-    });
-
-    // Close menus after clicking or tapping anywhere outside their full area.
-    document.addEventListener("pointerdown", function (event) {
-      var insideMenu = Array.prototype.some.call(dropdownItems, function (item) {
-        return item.contains(event.target);
-      });
-      if (!insideMenu) closeAllDropdowns();
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeAllDropdowns();
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initNavigationDropdowns);
-  } else {
-    initNavigationDropdowns();
-  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeDropdowns();
+  });
 })();
 </script>
