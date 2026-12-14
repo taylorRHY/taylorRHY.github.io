@@ -49,10 +49,10 @@ My work involved:
   This research experience gave me practical experience translating algorithmic ideas into working implementations. It strengthened my implementation and debugging skills in Rust, while deepening my understanding of how algorithmic approaches apply to practical placement problems and how placement quality must be balanced with legalization constraints.
 </p>
 
-<div class="research-figure">
-  <img src="/images/research1.png" alt="reasech">
-  <img src="/images/research2.png" alt="reasech">
+<div class="research-gallery">
+  <img src="/images/research1.png" alt="Research paper figure 1">
+  <img src="/images/research2.png" alt="Research paper figure 2">
 </div>
-<p class="research-caption">
+<p class="capstone-caption">
   The paper has been submitted and is not yet published. Images are included for illustrative purposes only.
 </p>
