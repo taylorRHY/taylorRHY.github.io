@@ -19,6 +19,7 @@ comments: false
 <div class="project-figure">
   <img src="/images/Choreo1.jpeg" alt="Choreo">
   <img src="/images/Choreo2.jpeg" alt="Choreo">
+  <img src="/images/Choreo3.jpeg" alt="Choreo">
 </div>
 
 ## Choreographic Experience
