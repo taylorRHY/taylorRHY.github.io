@@ -123,42 +123,67 @@
 
 <script>
 (function () {
-  function closeDropdown(details) {
-    if (details && details.open) details.removeAttribute("open");
-  }
+  var itemSelector = ".masthead__menu-item--dropdown";
+  var detailsSelector = ".masthead__dropdown";
+  var summarySelector = ".masthead__dropdown-trigger";
 
-  function closeAllDropdowns(except) {
-    document.querySelectorAll(".masthead__dropdown[open]").forEach(function (details) {
-      if (details !== except) closeDropdown(details);
+  function closeAll(except) {
+    document.querySelectorAll(itemSelector + " " + detailsSelector + "[open]").forEach(function (details) {
+      if (details !== except) details.open = false;
     });
   }
 
-  // Native <details>/<summary> handles opening and closing on click.
-  // Add only the behaviors that the native element does not provide.
-  document.querySelectorAll(".masthead__menu-item--dropdown").forEach(function (item) {
-    var details = item.querySelector(".masthead__dropdown");
+  function getItem(target) {
+    if (target && target.nodeType !== 1) target = target.parentElement;
+    return target && target.closest ? target.closest(itemSelector) : null;
+  }
+
+  // Desktop: hovering anywhere over a menu item (trigger or panel) opens it.
+  // Moving directly to another menu switches the open panel.
+  document.addEventListener("pointerover", function (event) {
+    if (event.pointerType === "touch") return;
+    var item = getItem(event.target);
+    if (!item) return;
+    if (event.relatedTarget && item.contains(event.relatedTarget)) return;
+
+    var details = item.querySelector(detailsSelector);
     if (!details) return;
+    closeAll(details);
+    details.open = true;
+  }, true);
 
-    details.addEventListener("mouseleave", function () {
-      closeDropdown(details);
-    });
+  // Close only after leaving the complete menu item, including its dropdown panel.
+  document.addEventListener("pointerout", function (event) {
+    if (event.pointerType === "touch") return;
+    var item = getItem(event.target);
+    if (!item) return;
+    if (event.relatedTarget && item.contains(event.relatedTarget)) return;
 
-    details.addEventListener("toggle", function () {
-      if (details.open) closeAllDropdowns(details);
-    });
-  });
+    var details = item.querySelector(detailsSelector);
+    if (details) details.open = false;
+  }, true);
 
-  // Clicking elsewhere closes any open dropdown.
+  // Click remains available for touch devices and for users who prefer clicking.
+  // Prevent native double-handling so switching/toggling is always deterministic.
   document.addEventListener("click", function (event) {
     var target = event.target;
     if (target && target.nodeType !== 1) target = target.parentElement;
-    if (!target || !target.closest || !target.closest(".masthead__menu-item--dropdown")) {
-      closeAllDropdowns();
+    var summary = target && target.closest ? target.closest(summarySelector) : null;
+
+    if (summary) {
+      event.preventDefault();
+      var details = summary.closest(detailsSelector);
+      var shouldOpen = details && !details.open;
+      closeAll(details);
+      if (details) details.open = shouldOpen;
+      return;
     }
-  });
+
+    if (!getItem(target)) closeAll();
+  }, true);
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeAllDropdowns();
+    if (event.key === "Escape") closeAll();
   });
 })();
 </script>
