@@ -10,12 +10,43 @@
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
-            {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
-              <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
-            </li>
+                {% else %}
+                  {% assign domain = base_path %}
+                {% endif %}
+
+                {% if link.title == "Research" %}
+                  <li class="masthead__menu-item masthead__menu-item--dropdown">
+                    <details class="masthead__dropdown">
+                      <summary class="masthead__dropdown-trigger">Research</summary>
+                      <ul class="masthead__submenu">
+                        <li><a href="{{ domain }}/#research">All Research</a></li>
+                        {% assign items = site.research | sort: "order" %}
+                        {% for item in items %}
+                          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+                        {% endfor %}
+                      </ul>
+                    </details>
+                  </li>
+
+                {% elsif link.title == "Projects" %}
+                  <li class="masthead__menu-item masthead__menu-item--dropdown">
+                    <details class="masthead__dropdown">
+                      <summary class="masthead__dropdown-trigger">Projects</summary>
+                      <ul class="masthead__submenu">
+                        <li><a href="{{ domain }}/#projects">All Projects</a></li>
+                        {% assign items = site.projects | sort: "order" %}
+                        {% for item in items %}
+                          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+                        {% endfor %}
+                      </ul>
+                    </details>
+                  </li>
+
+                {% else %}
+                  <li class="masthead__menu-item">
+                    <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+                  </li>
+                {% endif %}
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item persist tail">
             <button type="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></button>
