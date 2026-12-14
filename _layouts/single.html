@@ -45,7 +45,11 @@ layout: default
           {% endif %}
           {% if page.excerpt and (page.collection == 'research' or page.collection == 'projects') %}
             <p class="page__excerpt">
-                {{ page.excerpt | markdownify | remove: "<p>" | remove: "</p>" }}
+              {% assign excerpt_parts = page.excerpt | split: "|" %}
+              {% for part in excerpt_parts %}
+                {% unless forloop.first %}<span class="page__excerpt-separator" aria-hidden="true">|</span>{% endunless %}
+                <span class="page__excerpt-part">{{ part | strip }}</span>
+              {% endfor %}
             </p>
           {% endif %}
         </header>
