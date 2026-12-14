@@ -31,9 +31,8 @@ comments: false
   <img src="/images/capstone2.png" alt="Capstone website preview 2">
   <img src="/images/capstone3.png" alt="Capstone website preview 3">
 </div>
-
 <p class="capstone-caption">
-  Preview of the Capstone website.
+  Preview of the Capstone website
 </p>
 
 
