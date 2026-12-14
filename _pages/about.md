@@ -36,7 +36,7 @@ comments: false
   <div class="portfolio-list">
     {% assign project_items = site.projects | sort: "order" %}
     {% for item in project_items %}
-      <a class="portfolio-card{% if item.title == 'Choreography' %} portfolio-card--choreography{% endif %}" href="{{ item.url | relative_url }}">
+      <a class="portfolio-card{% if item.title == 'Choreography' %} portfolio-card--choreography{% elsif item.title == 'NotesChoreo' %} portfolio-card--notechero{% endif %}" href="{{ item.url | relative_url }}">
         <div class="portfolio-card__text">
           <h3>{{ item.title }}</h3>
           <p>{{ item.excerpt }}</p>
