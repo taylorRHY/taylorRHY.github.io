@@ -474,6 +474,9 @@ html {
   display: block;
 }
 
+.masthead__menu-item--dropdown:hover .masthead__submenu
+.masthead__menu-item--dropdown:focus-within .masthead__submenu
+
 .masthead__submenu li {
   display: block !important;
   margin: 0;
