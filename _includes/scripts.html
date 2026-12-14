@@ -123,36 +123,34 @@
 
 <script>
 (function () {
+  var dropdownSelector = ".masthead__dropdown";
+
   function closeDropdowns(except) {
-    document.querySelectorAll(".masthead__dropdown[open]").forEach(function (dropdown) {
+    document.querySelectorAll(dropdownSelector + "[open]").forEach(function (dropdown) {
       if (dropdown !== except) dropdown.removeAttribute("open");
     });
   }
 
-  // Delegate events from the document because the responsive greedy navigation
-  // can move menu items between the visible and hidden navigation lists.
+  // Close a menu only when the pointer leaves that complete details element.
+  // This also works if Greedy Navigation moves the item to its hidden list.
   document.addEventListener("pointerout", function (event) {
-    var item = event.target.closest && event.target.closest(".masthead__menu-item--dropdown");
-    if (!item || (event.relatedTarget && item.contains(event.relatedTarget))) return;
-    var dropdown = item.querySelector(".masthead__dropdown");
-    if (dropdown) dropdown.removeAttribute("open");
+    document.querySelectorAll(dropdownSelector + "[open]").forEach(function (dropdown) {
+      var pointerMovedInside = event.relatedTarget && dropdown.contains(event.relatedTarget);
+      if (dropdown.contains(event.target) && !pointerMovedInside) {
+        dropdown.removeAttribute("open");
+      }
+    });
   }, true);
 
-  document.addEventListener("pointerdown", function (event) {
-    var item = event.target.closest && event.target.closest(".masthead__menu-item--dropdown");
-    if (!item) closeDropdowns();
-  }, true);
-
+  // A click outside a dropdown closes every open menu. Clicking a trigger keeps
+  // that menu available while closing any other open dropdown.
   document.addEventListener("click", function (event) {
-    var summary = event.target.closest && event.target.closest(".masthead__dropdown-trigger");
-    if (summary) {
-      var dropdown = summary.closest(".masthead__dropdown");
-      window.setTimeout(function () {
-        if (dropdown && dropdown.open) closeDropdowns(dropdown);
-      }, 0);
-    } else if (!(event.target.closest && event.target.closest(".masthead__menu-item--dropdown"))) {
-      closeDropdowns();
-    }
+    var target = event.target;
+    if (target && target.nodeType !== 1) target = target.parentElement;
+    var clickedDropdown = target && target.closest
+      ? target.closest(dropdownSelector)
+      : null;
+    closeDropdowns(clickedDropdown);
   }, true);
 
   document.addEventListener("keydown", function (event) {
