@@ -643,19 +643,20 @@ html {
   margin-top: 5px;
 }
 
-/* Choreography detail gallery: smaller images, with the complete group centered. */
+/* Choreography detail gallery: larger images with a minimal center gap. */
 .page--collection .page__content .project-figure {
   width: 100%;
-  max-width: 680px;
+  max-width: 760px;
+  gap: 2px;
   margin: 1.5rem auto 2rem;
   justify-content: center;
 }
 
 .page--collection .page__content .project-figure img {
   width: 100%;
-  max-width: 280px;
-  height: 175px;
-  max-height: 175px;
+  max-width: 100%;
+  height: 240px;
+  max-height: 240px;
   justify-self: center;
   object-fit: contain;
 }
@@ -665,12 +666,13 @@ html {
     max-width: 100%;
     grid-template-columns: 1fr;
     justify-items: center;
+    gap: 8px;
   }
 
   .page--collection .page__content .project-figure img {
     width: 100%;
-    max-width: 300px;
-    height: 190px;
-    max-height: 190px;
+    max-width: 320px;
+    height: 210px;
+    max-height: 210px;
   }
 }
