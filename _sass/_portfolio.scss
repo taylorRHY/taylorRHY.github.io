@@ -470,7 +470,9 @@ html {
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.10);
 }
 
-.masthead__dropdown[open] > .masthead__submenu {
+.masthead__dropdown[open] > .masthead__submenu,
+.masthead__menu-item--dropdown:hover .masthead__submenu,
+.masthead__menu-item--dropdown:focus-within .masthead__submenu {
   display: block;
 }
 
