@@ -17,10 +17,13 @@ comments: false
 
 
 <div class="choreography-gallery">
-  <img src="/images/Choreo1.jpeg" alt="Choreographic work: solo performance">
-  <img src="/images/Choreo2.jpeg" alt="Choreographic work: quartet performance">
-  <img src="/images/Choreo3.jpeg" alt="Choreographic work">
+  <img src="/images/Quartet1.jpg" alt="Quartet">
+  <img src="/images/Quartet2.jpg" alt="Quartet">
 </div>
+<p class="capstone-caption">
+  Vision Board for Quartet
+</p>
+
 
 ## Choreographic Experience
 - learned from and worked with world-renowned Costa Rican choreographer, Rogelio López.
@@ -30,3 +33,9 @@ comments: false
 ## Additional Creative Practice 
 - **Figure Skating Choreography:** Choreograph figure skating programs for my level tests.
 - **Ongoing Choreographic Practice:** Developing and refining new pieces.
+
+<div class="choreography-gallery">
+  <img src="/images/Choreo1.jpeg" alt="Choreo">
+  <img src="/images/Choreo2.jpeg" alt="Choreo">
+  <img src="/images/Choreo3.jpeg" alt="Choreo">
+</div>
