@@ -15,7 +15,7 @@ comments: false
 
 - **Quartet:** Collaborated with three other dancers to create and perform an original quartet piece. I proposed using the barre as a prop, and we jointly selected the music and costumes. I adjusted the skirt's lining by hand to achieve the desired stage effect without restricting movement.
 
-<div class="choreography-gallery">
+<div class="project-figure">">
   <img src="/images/GIFT.jpg" alt="SOLO">
 </div>
 <p class="capstone-caption">
