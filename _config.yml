@@ -16,9 +16,9 @@ repository               : "taylorRHY/taylorRHY.github.io"
 author:
   # Biographic information
   avatar           : "profile.png"
-  name             :
+  name             : Hi, I’m RONG LI (Taylor).
   pronouns         : # example: "she/her"  
-  bio              : Hi, I’m RONG LI (Taylor). I am an undergraduate student majoring in Computer Science, Artificial Intelligence Track and minoring in Global Studies at Binghamton University.
+  bio              : I am an undergraduate student majoring in Computer Science, Artificial Intelligence Track and minoring in Global Studies at Binghamton University.
   employer         :
   email            : "rli115@binghamton.edu"     
 # Site Settings
