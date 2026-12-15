@@ -1,6 +1,7 @@
 ---
 title: "NotesChoreo"
 excerpt: "Independent Project"
+homepage_note: "Bridging Choreography and AI Through Movement Analysis and Creative Exploration"
 collection: projects
 order: 1
 preview_image: /images/note_.png
