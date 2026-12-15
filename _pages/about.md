@@ -40,6 +40,9 @@ comments: false
         <div class="portfolio-card__text">
           <h3>{{ item.title }}</h3>
           <p>{{ item.excerpt }}</p>
+          {% if item.homepage_note %}
+            <p class="portfolio-card__note">{{ item.homepage_note }}</p>
+          {% endif %}
         </div>
 
         {% if item.preview_image %}
